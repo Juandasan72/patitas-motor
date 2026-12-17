@@ -496,3 +496,41 @@ Para comprobar los promedios, sumé las esperas de cada fila y dividí el result
 
 Los dos promedios coincidieron al redondearlos a dos decimales.
 gi
+## MiniReto 7 — Deshacer y rehacer
+
+### Punto 1. ¿Por qué usé nodos para la pila?
+
+Reutilicé `Nodo.js`. Cuando apilo una acción, la pongo en el tope y la conecto con la anterior. Cuando desapilo, el siguiente nodo pasa a ser el tope. Si apilo A y después B, sale B primero. A esto se le llama LIFO.
+
+Los cinco métodos son O(1). Para `apilar()` y `desapilar()` cambio las referencias del tope. Para `verTope()` y `estaVacia()` consulto ese mismo nodo. Con `tamanio()` leo el contador. Si la pila está vacía, consultar o retirar el tope devuelve `null`.
+
+### Puntos 2 y 3. ¿Cómo guardo los cambios?
+
+En `Editor.js` uso el registro clínico y dos pilas. Al agregar o eliminar una atención guardo el tipo de acción, la mascota, la atención y su posición. Por ejemplo, al eliminar A del historial de Lola guardo la posición 0. Así, cuando deshago la eliminación, A vuelve a quedar antes de B.
+
+Al deshacer, saco la última acción, hago lo contrario y la paso a la pila de rehacer. Al rehacer, repito esa acción y la devuelvo a la pila de deshacer. Mover una acción entre pilas es O(1). Buscar su lugar en la lista puede tomar O(n).
+
+### Punto 4. ¿Cuándo vacío la pila de rehacer?
+
+Cuando agrego o elimino una atención nueva, vacío la pila de rehacer. Si intento eliminar una atención que no existe, el historial sigue igual y conservo las acciones que puedo rehacer.
+
+### Punto 5. Historial de Lola y estado de las dos pilas
+
+Usé A para vacunación, B para control de peso y C para limpieza dental. En las dos pilas escribí primero el tope. El signo + significa agregar, el signo − significa eliminar y el guion largo indica una pila vacía.
+
+| Paso | Historial | Deshacer | Rehacer |
+| --- | --- | --- | --- |
+| 1. Agregar A | A | +A | — |
+| 2. Agregar B | A, B | +B, +A | — |
+| 3. Eliminar A | B | −A, +B, +A | — |
+| 4. Deshacer | A, B | +B, +A | −A |
+| 5. Deshacer | A | +A | +B, −A |
+| 6. Rehacer | A, B | +B, +A | −A |
+| 7. Agregar C | A, B, C | +C, +B, +A | — |
+| 8. Rehacer | A, B, C | +C, +B, +A | — |
+
+### Punto 6. Resultado de las pruebas
+
+Ejecuté `node Pruebas/pila.js` y comprobé que B salió antes que A. Después ejecuté `node Pruebas/editor.js` y comparé el historial y las dos pilas con lo esperado en cada paso.
+
+En el paso 6 todavía podía volver a eliminar A. Al agregar C en el paso 7, esa opción se borró. Por eso el último `rehacer()` devolvió `null` y Lola conservó sus tres atenciones en orden.

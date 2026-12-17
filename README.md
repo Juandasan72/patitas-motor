@@ -81,3 +81,20 @@ Rocky llegó a las 09:00, justo cuando se liberó el consultorio. Como era una u
 Para calcular el promedio de cada fila, sumé los minutos de espera y los dividí entre la cantidad de mascotas atendidas en esa fila. El promedio fue de **8,33 minutos para urgencias** y **58,75 minutos para consultas generales**.
 
 En la [bitácora](bitacora.md) anoté a mano quiénes esperaban en cada fila antes de llamar a la siguiente mascota. El orden de atención, los tiempos de espera y los dos promedios coincidieron con la simulación.
+
+## ¿Cómo probar deshacer y rehacer? · MiniReto 7
+
+En `Pila.js` reutilizo los nodos para guardar las acciones. La última acción que agrego es la primera que puedo sacar (LIFO).
+
+En `Editor.js` uso dos pilas para manejar los cambios en el registro clínico. Con `agregar()` y `eliminar()` modifico el historial de una mascota. Con `deshacer()` revierto el último cambio y con `rehacer()` lo vuelvo a aplicar.
+
+Desde la carpeta principal ejecuto las dos pruebas.
+
+```bash
+node Pruebas/pila.js
+node Pruebas/editor.js
+```
+
+En la primera compruebo el orden en que salen los datos de la pila. En la segunda reviso el historial de Lola y las dos pilas después de cada cambio. Cuando agrego C, se vacía la pila de rehacer. Al intentar rehacer otra vez, el historial sigue en A, B y C.
+
+En la [bitácora](bitacora.md) explico por qué usé nodos y muestro los ocho pasos de la prueba.

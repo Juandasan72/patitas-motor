@@ -458,3 +458,41 @@ Al vaciar toda la fila, en mi cola hago n retiros de costo constante. En total e
 **¿Cómo consulto la fila?**
 
 Para saber quién sigue, consulto `this.frente` en la cola o la posición 0 en el arreglo. Para saber si la cola está vacía, reviso si `this.frente` es `null`. Para conocer su tamaño, consulto `this.cantidad`. En el arreglo uso `length` para las dos últimas consultas. Todas son O(1) porque puedo consultar esos datos directamente.
+
+## MiniReto 6 — Urgencias primero
+
+### Punto 2. Cálculo manual de la atención del sábado
+
+Tengo un solo consultorio y cada atención dura 20 minutos. Cuando se libera el consultorio, anoto quiénes ya llegaron, incluyendo a quienes llegan en ese mismo minuto. Primero llamo a la urgencia que lleva más tiempo esperando. Si no hay urgencias, llamo al primero de la fila general.
+
+En la tabla escribí las dos filas justo antes de llamar a cada mascota. Para calcular la espera resté la hora de llegada a la hora de inicio de la atención.
+
+| Inicio | Urgencias en fila | Generales en fila | A quién llamo | Llegada | Espera |
+| --- | --- | --- | --- | --- | ---: |
+| 08:00 | — | Toby | Toby | 08:00 | 0 min |
+| 08:20 | Luna | Max, Simón | Luna | 08:10 | 10 min |
+| 08:40 | Kira | Max, Simón, Nala | Kira | 08:25 | 15 min |
+| 09:00 | Rocky | Max, Simón, Nala | Rocky | 09:00 | 0 min |
+| 09:20 | — | Max, Simón, Nala | Max | 08:05 | 75 min |
+| 09:40 | — | Simón, Nala | Simón | 08:20 | 80 min |
+| 10:00 | — | Nala | Nala | 08:40 | 80 min |
+
+A las 09:00, justo cuando terminó la atención de Kira, llegó Rocky. Aunque Max estaba esperando desde las 08:05, llamé primero a Rocky porque era una urgencia. A las 09:20 ya pude llamar a Max. Esperó 1 hora y 15 minutos, es decir, 75 minutos.
+
+Terminé de atender a Nala a las 10:20 y las dos filas quedaron vacías.
+
+### Punto 6. Comparación del cálculo manual con la simulación
+
+Ejecuté `node src/simulacion.js` y comparé el reporte con la tabla del punto 2. Las siete mascotas salieron en el mismo orden y coincidieron las horas de llegada, las horas de atención y los minutos de espera.
+
+Revisé el turno de Rocky. Llegó a las 09:00, justo cuando se liberó el consultorio. El programa registró su llegada antes de llamar al siguiente, así que Rocky entró de inmediato y Max pasó a las 09:20. Eso coincide con lo que calculé a mano.
+
+Para comprobar los promedios, sumé las esperas de cada fila y dividí el resultado entre la cantidad de mascotas atendidas en esa fila. También conté a Toby y a Rocky, aunque esperaron 0 minutos.
+
+| Fila | Cálculo manual | Promedio del programa |
+| --- | --- | ---: |
+| Urgencias | (10 + 15 + 0) / 3 ≈ 8,33 min | 8,33 min |
+| Generales | (0 + 75 + 80 + 80) / 4 = 58,75 min | 58,75 min |
+
+Los dos promedios coincidieron al redondearlos a dos decimales.
+gi

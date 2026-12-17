@@ -31,6 +31,8 @@ Este comando muestra los historiales clínicos de Lola, Toby y Mía, con sus ate
 
 Con `verFrente()` consulto quién sigue sin retirar el turno. Uso `estaVacia()` para saber si quedan mascotas esperando y `tamanio()` para saber cuántas hay.
 
+**Recepción (`Recepcion.js`)** usa dos colas, una para urgencias y otra para consultas generales. Con `registrarLlegada(turno)` agrego cada mascota a la fila que le corresponde. Con `llamarSiguiente()` atiendo primero a las urgencias que ya llegaron. Dentro de cada fila respeto el orden de llegada.
+
 **Reporte (`Reporte.js`):** registra las atenciones de las mascotas y utiliza los métodos de las listas enlazadas para consultar y mostrar su información.
 
 ## ¿Cómo probar la cola de turnos? · MiniReto 5
@@ -51,3 +53,31 @@ En la terminal puedo revisar cuatro pruebas.
 En la prueba de rendimiento, agregar los turnos fue más rápido con el arreglo. Retirarlos tomó 2,308 milisegundos con la cola y 15,746 segundos con el arreglo. Los tiempos pueden variar en cada ejecución.
 
 En la [bitácora](bitacora.md) explico cómo cambian las referencias de la cola, cuánto tarda cada operación y por qué hay tanta diferencia al retirar los turnos.
+
+## ¿Cómo simular la atención del sábado? · MiniReto 6
+
+Desde la carpeta principal del proyecto ejecuto este comando.
+
+```bash
+node src/simulacion.js
+```
+
+En `simulacion.js` simulo una mañana con siete mascotas y un solo consultorio. Cada atención dura 20 minutos. Cuento los minutos desde las 8:00 a. m. y avanzo hasta la próxima llegada o hasta que se libera el consultorio, según lo que ocurra primero.
+
+En la terminal puedo ver a qué hora llegó cada mascota, cuándo empezó su atención y cuántos minutos esperó.
+
+| Mascota | Llegada | Inicio de atención | Espera |
+| --- | --- | --- | ---: |
+| Toby | 08:00 | 08:00 | 0 min |
+| Luna | 08:10 | 08:20 | 10 min |
+| Kira | 08:25 | 08:40 | 15 min |
+| Rocky | 09:00 | 09:00 | 0 min |
+| Max | 08:05 | 09:20 | 75 min |
+| Simón | 08:20 | 09:40 | 80 min |
+| Nala | 08:40 | 10:00 | 80 min |
+
+Rocky llegó a las 09:00, justo cuando se liberó el consultorio. Como era una urgencia, pasó antes que Max, que llevaba esperando desde las 08:05.
+
+Para calcular el promedio de cada fila, sumé los minutos de espera y los dividí entre la cantidad de mascotas atendidas en esa fila. El promedio fue de **8,33 minutos para urgencias** y **58,75 minutos para consultas generales**.
+
+En la [bitácora](bitacora.md) anoté a mano quiénes esperaban en cada fila antes de llamar a la siguiente mascota. El orden de atención, los tiempos de espera y los dos promedios coincidieron con la simulación.

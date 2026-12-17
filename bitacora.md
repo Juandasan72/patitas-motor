@@ -368,7 +368,7 @@ O(n) significa que la cantidad de pasos puede aumentar dependiendo de cuántos n
 Aprendimos que lo más importante al eliminar o insertar es actualizar correctamente las referencias para no dejar nuestra lista cortada.
 
 
------------------------ Punto 5 mini reto 4 ----------------------------------
+-----------------------  dia 1 semana 2 ( mini reto 1) ----------------------------------
 
 # Punto 5. Comparación entre Lista Enlazada y Array
 
@@ -391,3 +391,70 @@ Aprendimos que lo más importante al eliminar o insertar es actualizar correctam
 ### 5. Eliminar la primera atención
 - **Lista enlazada: O(1)** — Actualizamos `this.cabeza` para que apunte al siguiente nodo, sin recorrer toda la lista.
 - **Array: O(n)** — Utilizamos `shift()`, que elimina el primer elemento y desplaza los demás.
+
+## MiniReto 5 — La sala de espera
+
+Reutilicé la clase `Nodo` para guardar cada turno. Uso `frente` para consultar o retirar el primero, `final` para agregar al último y `cantidad` para saber cuántos turnos quedan.
+
+**Después de encolar a Lola, Toby y Mía**
+
+```text
+ frente            final
+   ↓                 ↓
+[Lola] → [Toby] → [Mía] → null
+```
+
+**Después de desencolar una vez**
+
+```text
+ frente   final
+   ↓        ↓
+[Toby] → [Mía] → null
+```
+
+Salió Lola porque llegó primero. Al sacar el último turno, ambas referencias quedaron en `null`. También comprobé que desencolar una cola vacía devuelve `null` y que puedo volver a usar la cola después de vaciarla.
+
+En `Pruebas/cola.js` usé cinco objetos con mascota, tutor, hora de llegada y motivo. Verifiqué que consultar el frente conserva el tamaño y que el orden de atención fue Lola, Toby, Mía, Luna y Max. Para repetir las pruebas y la medición ejecuto `node Pruebas/cola.js` desde la raíz del proyecto.
+
+### Punto 5. Comparación con 100.000 turnos
+
+En la prueba 4 de `Pruebas/cola.js` agregué el mismo turno de Lola 100.000 veces en la cola y en el arreglo. Después saqué los turnos uno por uno hasta que ambos quedaron vacíos.
+
+Usé `console.time()` para iniciar el cronómetro y `console.timeEnd()` para detenerlo. Medí por separado cuánto tardé en agregar y en retirar los 100.000 turnos.
+
+| Operación | Cola con nodos | Arreglo |
+| --- | --- | --- |
+| Agregar al final | `encolar()` · 16,992 ms | `push()` · 3,246 ms |
+| Retirar el primero | `desencolar()` · 2,308 ms | `shift()` · 15,746 s |
+
+En esta prueba agregué los turnos más rápido con el arreglo. La mayor diferencia la vi al retirarlos. Con mi cola tardé un poco más de 2 milisegundos y con el arreglo casi 16 segundos. Los tiempos pueden variar cada vez que ejecuto la prueba.
+
+### Punto 6. Complejidad de cada operación
+
+Uso **n** para representar la cantidad de turnos que hay en la fila en ese momento.
+
+| Operación | Cola con nodos | Arreglo |
+| --- | --- | --- |
+| Agregar al final | `encolar()` · O(1) | `push()` · O(1) amortizado |
+| Retirar el primero | `desencolar()` · O(1) | `shift()` · O(n) |
+| Ver quién sigue | `verFrente()` · O(1) | `arregloTurnos[0]` · O(1) |
+| Revisar si está vacía | `estaVacia()` · O(1) | `arregloTurnos.length === 0` · O(1) |
+| Consultar el tamaño | `tamanio()` · O(1) | `arregloTurnos.length` · O(1) |
+
+**¿Qué pasa cuando agrego un turno?**
+
+En mi cola uso `this.final` para llegar directamente al último nodo y conectarlo con el nuevo. Si la cola está vacía, el primer nodo queda como frente y final.
+
+En el arreglo uso `push()`. Casi siempre agrego el turno directamente al final. Algunas veces el arreglo necesita más espacio y puede tener que copiar los datos. Al repartir ese trabajo entre todas las inserciones, el costo por turno es O(1) amortizado.
+
+**¿Por qué hay tanta diferencia al retirar los turnos?**
+
+Si tengo a Lola, Toby y Mía en la cola y atiendo a Lola, cambio `this.frente` para que apunte a Toby. Toby ya está conectado con Mía. Hago la misma cantidad de pasos aunque haya más mascotas esperando.
+
+En el arreglo, cuando saco a Lola con `shift()`, Toby pasa de la posición 1 a la 0 y Mía de la 2 a la 1. Mientras más turnos queden, más posiciones hay que actualizar.
+
+Al vaciar toda la fila, en mi cola hago n retiros de costo constante. En total es **O(n)**. En el arreglo, al retirar el primero quedan n − 1 posiciones por actualizar, luego n − 2 y así sucesivamente. Al sumar ese trabajo, el total es **O(n²)**.
+
+**¿Cómo consulto la fila?**
+
+Para saber quién sigue, consulto `this.frente` en la cola o la posición 0 en el arreglo. Para saber si la cola está vacía, reviso si `this.frente` es `null`. Para conocer su tamaño, consulto `this.cantidad`. En el arreglo uso `length` para las dos últimas consultas. Todas son O(1) porque puedo consultar esos datos directamente.

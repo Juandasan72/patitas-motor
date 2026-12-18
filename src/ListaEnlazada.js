@@ -99,6 +99,61 @@ class ListaEnlazadas {
         return this.tamanio;
     }
 
+    // MiniReto 11
+    tamanioRecursivo() {
+        function contar(nodo) {
+            if (nodo === null) {
+                return 0
+            }
+
+            return 1 + contar(nodo.siguiente)
+        }
+
+        return contar(this.cabeza)
+    }
+
+    costoTotalRecursivo() {
+        function sumar(nodo) {
+            if (nodo === null) {
+                return 0
+            }
+
+            return nodo.dato.costo + sumar(nodo.siguiente)
+        }
+
+        return sumar(this.cabeza)
+    }
+
+    buscarRecursivo(condicion) {
+        function buscarNodo(nodo) {
+            if (nodo === null) {
+                return null
+            }
+
+            if (condicion(nodo.dato)) {
+                return nodo.dato
+            }
+
+            return buscarNodo(nodo.siguiente)
+        }
+
+        return buscarNodo(this.cabeza)
+    }
+
+    imprimirAlReves() {
+        function imprimir(nodo) {
+            if (nodo === null) {
+                return
+            }
+
+            // primero llego al final y después imprimo al regresar
+            imprimir(nodo.siguiente)
+            console.log(nodo.dato)
+        }
+
+        imprimir(this.cabeza)
+    }
+
     //condicion buscar
     buscar(condicion) {
 

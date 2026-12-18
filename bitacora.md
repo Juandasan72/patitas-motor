@@ -645,3 +645,61 @@ En la tabla leo la pila de izquierda a derecha. La última categoría es la que 
 | 6 | Vacía | Cirugías devuelve 3 y termina la llamada inicial. |
 
 En Esterilización y Limpieza dental el arreglo de subcategorías está vacío. El ciclo termina y cada llamada devuelve su cantidad de servicios. El resultado de la traza coincide con los 3 servicios que obtuve en la prueba 2.
+
+## MiniReto 10 — Buscar en profundidad, rutas y paquetes
+
+### Punto 1. ¿Cómo busco un servicio?
+
+En `buscarServicio()` primero reviso los servicios de la categoría actual. Si encuentro el nombre, devuelvo el servicio completo. Si no aparece, hago la misma búsqueda en cada subcategoría. Cuando una llamada devuelve un servicio, lo devuelvo de inmediato y dejo de buscar. Si termino de revisar todas las ramas, devuelvo `null`.
+
+Al buscar Gata empiezo en Patitas. Consultas y Especializada terminan sin encontrarla. Sigo por Cirugías y entro en Esterilización. Allí encuentro Gata por $280.000. La respuesta regresa a Cirugías y luego a Patitas. Ya no necesito revisar Limpieza dental ni Vacunas.
+
+### Punto 2. ¿Cómo armo la ruta?
+
+En `rutaDeServicio()` hago la misma búsqueda. Cuando encuentro el servicio, armo un arreglo con la categoría y el nombre del servicio. Al regresar de cada llamada uso `unshift()` para agregar el nombre de la categoría al inicio del arreglo.
+
+| Llamada que termina | Ruta que devuelve |
+| --- | --- |
+| Esterilización | Esterilización → Gata |
+| Cirugías | Cirugías → Esterilización → Gata |
+| Patitas | Patitas → Cirugías → Esterilización → Gata |
+
+Si busco Peluquería, termino de recorrer el catálogo y recibo `null`. Así evito armar una ruta para un servicio que no existe.
+
+### Punto 3. ¿Cómo calculo el precio de un paquete?
+
+En `sumarPrecios()` sumo los precios propios y llamo a la misma función para cada subcategoría. Cuando llego a una categoría sin subcategorías, devuelvo la suma de sus servicios. Si está vacía, devuelvo 0.
+
+Al entrar en Cirugías empiezo con $0. Esterilización devuelve $630.000 y Limpieza dental devuelve $150.000. Cirugías suma los dos resultados y devuelve $780.000. En `precioPaquete()` resto el 10 % una sola vez.
+
+### Punto 4. ¿Cómo filtro los precios?
+
+En `serviciosEnRango()` guardo los servicios que cuestan entre el mínimo y el máximo, incluyendo los dos límites. Repito el proceso en cada subcategoría y agrego sus resultados al arreglo. Si una categoría no tiene subcategorías, devuelve solo sus coincidencias. Si no hay coincidencias, devuelve un arreglo vacío.
+
+Por ejemplo, al buscar entre $80.000 y $150.000 en Cirugías, Esterilización devuelve un arreglo vacío. Limpieza dental devuelve Con anestesia porque cuesta justo $150.000. Cirugías devuelve ese servicio y Patitas lo reúne con los tres de Consultas y uno de Vacunas.
+
+### Punto 5. Pruebas manuales
+
+Ejecuté `node Pruebas/busquedas.js` con los nueve servicios originales.
+
+| Prueba | Resultado |
+| --- | --- |
+| Consulta general | $60.000, en Patitas → Consultas → Consulta general |
+| Gata | $280.000, en Patitas → Cirugías → Esterilización → Gata |
+| Peluquería | La búsqueda y la ruta devuelven `null` |
+| Paquetes | Consultas $351.000, Esterilización $567.000 y Cirugías $702.000 |
+| Entre $80.000 y $150.000 | Consulta a domicilio, Dermatología, Cardiología, Con anestesia y Triple felina |
+| Entre $1 y $1.000 | Arreglo vacío |
+| Categoría vacía | Servicio y ruta en `null`, paquete en $0 y rango vacío |
+
+### Punto 6. ¿Qué pasa si descuento el 10 % en cada llamada?
+
+Si aplicara el descuento en cada subcategoría y después en Cirugías, haría estas cuentas.
+
+| Categoría | Cálculo con el descuento repetido | Resultado |
+| --- | --- | ---: |
+| Esterilización | ($280.000 + $350.000) × 0,90 | $567.000 |
+| Limpieza dental | $150.000 × 0,90 | $135.000 |
+| Cirugías | ($567.000 + $135.000) × 0,90 | $631.800 |
+
+Al llegar a Cirugías ya tendría los $702.000 con descuento. Si volviera a descontar el 10 %, cobraría $70.200 de menos. Por eso separé la suma del descuento. La cuenta correcta es $780.000 − $78.000 = **$702.000**.

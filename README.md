@@ -143,3 +143,20 @@ Con `contarServicios()` cuento los servicios de todas las categorías. Con `list
 El catálogo original tiene 9 servicios y 3 niveles. En la última prueba agrego Oftalmología dentro de Especializada. El listado muestra la nueva consulta y el resultado cambia a 10 servicios y 4 niveles.
 
 En la [bitácora](bitacora.md) explico las tres funciones y muestro paso a paso cómo se cuentan los servicios de Cirugías.
+
+## ¿Cómo buscar servicios y calcular paquetes? · MiniReto 10
+
+Desde la carpeta principal ejecuto las pruebas con los nueve servicios originales.
+
+```bash
+node Pruebas/busquedas.js
+```
+
+En `src/catalogo.js` agregué cuatro funciones para consultar el catálogo.
+
+- Con `buscarServicio()` busco por nombre y devuelvo el primer servicio que encuentro.
+- Con `rutaDeServicio()` obtengo el camino completo. Para Gata obtengo Patitas → Cirugías → Esterilización → Gata.
+- Con `precioPaquete()` sumo los servicios de una categoría y sus subcategorías. Para Cirugías el total es $780.000 y queda en $702.000 con el 10 % de descuento.
+- Con `serviciosEnRango()` filtro por precio e incluyo los dos límites. Entre $80.000 y $150.000 encuentro cinco servicios.
+
+En la [bitácora](bitacora.md) muestro cómo armé la ruta y por qué aplico el descuento una sola vez al final.

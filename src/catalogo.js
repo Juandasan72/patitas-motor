@@ -94,7 +94,93 @@ function profundidad(categoria) {
     return mayor + 1
 }
 
+// MiniReto 10
+function buscarServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return servicio
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const encontrado = buscarServicio(subcategoria, nombre)
+
+        // si ya lo encontré, dejo de buscar en las demás categorías
+        if (encontrado !== null) {
+            return encontrado
+        }
+    }
+
+    return null
+}
+
+function rutaDeServicio(categoria, nombre) {
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return [categoria.nombre, servicio.nombre]
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const ruta = rutaDeServicio(subcategoria, nombre)
+
+        if (ruta !== null) {
+            // al regresar de cada llamada agrego la categoría al inicio
+            ruta.unshift(categoria.nombre)
+            return ruta
+        }
+    }
+
+    return null
+}
+
+function sumarPrecios(categoria) {
+    let total = 0
+
+    for (const servicio of categoria.servicios) {
+        total = total + servicio.precio
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        total = total + sumarPrecios(subcategoria)
+    }
+
+    return total
+}
+
+function precioPaquete(categoria) {
+    // primero sumo todos los precios y al final descuento el 10 %
+    const total = sumarPrecios(categoria)
+    const descuento = total * 0.10
+    return total - descuento
+}
+
+function serviciosEnRango(categoria, min, max) {
+    const encontrados = []
+
+    for (const servicio of categoria.servicios) {
+        if (servicio.precio >= min && servicio.precio <= max) {
+            encontrados.push(servicio)
+        }
+    }
+
+    for (const subcategoria of categoria.subcategorias) {
+        const servicios = serviciosEnRango(subcategoria, min, max)
+
+        // agrego los servicios de esta rama al mismo arreglo
+        for (const servicio of servicios) {
+            encontrados.push(servicio)
+        }
+    }
+
+    return encontrados
+}
+
 module.exports = catalogo
 module.exports.contarServicios = contarServicios
 module.exports.listarCatalogo = listarCatalogo
 module.exports.profundidad = profundidad
+module.exports.buscarServicio = buscarServicio
+module.exports.rutaDeServicio = rutaDeServicio
+module.exports.precioPaquete = precioPaquete
+module.exports.serviciosEnRango = serviciosEnRango

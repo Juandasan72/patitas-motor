@@ -534,3 +534,43 @@ Usé A para vacunación, B para control de peso y C para limpieza dental. En las
 Ejecuté `node Pruebas/pila.js` y comprobé que B salió antes que A. Después ejecuté `node Pruebas/editor.js` y comparé el historial y las dos pilas con lo esperado en cada paso.
 
 En el paso 6 todavía podía volver a eliminar A. Al agregar C en el paso 7, esa opción se borró. Por eso el último `rehacer()` devolvió `null` y Lola conservó sus tres atenciones en orden.
+
+## MiniReto 8 — Patitas v0.2, la recepción completa
+
+### Puntos 1 y 2. Registro y corrección de una atención
+
+Guardo la atención cuando termina la consulta. Para probar el editor usé la segunda atención de la mañana. A las 08:40 terminó la consulta de Luna y elegí por error el historial de Toby.
+
+| Paso | Historial de Toby | Historial de Luna |
+| --- | --- | --- |
+| Antes del error | Control de vacunas | Sin atenciones |
+| Registro la consulta de Luna en Toby | Control de vacunas, intoxicación | Sin atenciones |
+| Comparo los nombres y llamo a `deshacer()` | Control de vacunas | Sin atenciones |
+| Agrego la consulta a Luna | Control de vacunas | Intoxicación |
+
+Pude corregirlo porque la consulta equivocada era la última acción de la pila. Al guardar la atención correcta se vació la pila de rehacer.
+
+### Puntos 3 y 4. Cierre de la mañana
+
+Con `node src/simulacion.js` comprobé que el orden y las esperas coinciden con la tabla del MiniReto 6. Cada una de las siete mascotas quedó con una atención. El promedio fue de 8,33 minutos para urgencias y 58,75 minutos para consultas generales.
+
+Después de atender a Nala a las 10:20, llamé otra vez. Las dos colas estaban vacías, así que `llamarSiguiente()` mostró el aviso y devolvió `null`. También probé la sala vacía antes de registrar la primera llegada en `Pruebas/recepcion.js`.
+
+### Punto 5. Estructuras del motor
+
+| Estructura | Principio | Uso en Patitas | Complejidad de las operaciones principales |
+| --- | --- | --- | --- |
+| Nodo | Enlace secuencial | Guardo un dato y la referencia al siguiente nodo. | Crear, consultar o cambiar el enlace O(1). |
+| Lista enlazada | Secuencial | Guardo las atenciones de una mascota en orden. | Agregar al inicio o al final y consultar el tamaño O(1). Recorrer, buscar, insertar o eliminar por condición O(n) en el peor caso. |
+| Objeto de historiales | Acceso por clave | Busco la lista por el nombre de la mascota. | Consultar o asignar una clave O(1) en promedio. |
+| Cola | FIFO | Atiendo primero a quien llegó primero dentro de cada fila. | Encolar, desencolar, ver el frente, consultar el tamaño y comprobar si está vacía O(1). |
+| Recepción con dos colas | Prioridad y FIFO | Antes de llamar a una consulta general reviso si hay urgencias. | Registrar una llegada y llamar al siguiente O(1). |
+| Pila | LIFO | Guardo la acción más reciente en el tope. | Apilar, desapilar, ver el tope, consultar el tamaño y comprobar si está vacía O(1). |
+| Editor con dos pilas | LIFO y acceso secuencial al historial | Deshago y rehago acciones conservando la posición de la atención. | Agregar O(1) en promedio. Eliminar, deshacer o rehacer O(n) en el peor caso por el recorrido de la lista. |
+| Arreglo de turnos y arreglo del reporte | Secuencial | Leo las llegadas en orden y guardo las consultas terminadas. | Acceder por índice O(1), agregar con `push()` O(1) amortizado y recorrer O(n). |
+
+Uso n para representar la cantidad de elementos de la lista o del arreglo que estoy recorriendo. FIFO significa que sale primero el que entró primero. LIFO significa que sale primero el último que entró.
+
+### Punto 6. Documentación
+
+Actualicé el README a v0.2 con el comando de la simulación, la corrección del registro equivocado y las pruebas de las cuatro clases.

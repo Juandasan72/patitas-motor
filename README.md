@@ -1,4 +1,4 @@
-# Patitas-motor v0.1
+# Patitas-motor v0.2
 
 ## ¿Qué es el proyecto?
 
@@ -7,6 +7,10 @@ Patitas-motor es un proyecto desarrollado en JavaScript para administrar los his
 Permite registrar las atenciones de diferentes mascotas, consultar sus historiales, buscar atenciones, insertar y eliminar registros, calcular el número de atenciones y sumar sus costos.
 
 ## ¿Cómo ejecutar el proyecto?
+
+Para ejecutar la recepción completa de la versión v0.2, abro la terminal en la carpeta principal del proyecto y ejecuto `node src/simulacion.js` con Node.js instalado.
+
+### Reporte de los historiales de Lola, Toby y Mía
 
 1. Tener instalado Node.js.
 2. Abrir el proyecto `patitas-motor` en Visual Studio Code.
@@ -98,3 +102,28 @@ node Pruebas/editor.js
 En la primera compruebo el orden en que salen los datos de la pila. En la segunda reviso el historial de Lola y las dos pilas después de cada cambio. Cuando agrego C, se vacía la pila de rehacer. Al intentar rehacer otra vez, el historial sigue en A, B y C.
 
 En la [bitácora](bitacora.md) explico por qué usé nodos y muestro los ocho pasos de la prueba.
+
+## ¿Cómo funciona la recepción completa? · MiniReto 8
+
+```bash
+node src/simulacion.js
+```
+
+Al terminar cada consulta guardo la atención con `Editor.agregar()`. Para probar la corrección de un error, guardo la consulta de Luna en el historial de Toby. Al comparar los nombres detecto el error, uso `deshacer()` y registro la consulta en el historial de Luna.
+
+Al final puedo revisar el orden de atención, las horas de llegada, inicio y fin, los minutos de espera y los dos promedios. Después aparecen los siete historiales del sábado. Toby conserva su control de vacunas y Luna tiene su atención por intoxicación. Los historiales de esta simulación se crean en memoria cada vez que ejecuto el programa.
+
+La última consulta termina a las 10:20. Si intento llamar a otra mascota, aparece el mensaje «La sala está vacía. No hay mascotas esperando.».
+
+### Pruebas de la recepción y del editor
+
+Desde la carpeta principal puedo ejecutar cada prueba por separado.
+
+```bash
+node Pruebas/cola.js
+node Pruebas/recepcion.js
+node Pruebas/pila.js
+node Pruebas/editor.js
+```
+
+En la [bitácora](bitacora.md) dejé la corrección paso a paso y la tabla de estructuras con sus complejidades.

@@ -1,6 +1,9 @@
 const Recepcion = require("./Recepcion")
+const Editor = require("./Editor")
 
 const recepcion = new Recepcion()
+const editor = new Editor()
+const reporte = []
 
 // cuento los minutos desde las 8:00 de la mañana
 const turnos = [
@@ -34,6 +37,7 @@ let minutoActual = 0
 let consultorioLibre = 0
 let siguienteLlegada = 0
 let atendidos = 0
+let atencionActual = null
 
 let esperaUrgencias = 0
 let esperaGenerales = 0
@@ -47,8 +51,31 @@ while (atendidos < turnos.length) {
         siguienteLlegada++
     }
 
+    // al terminar la consulta guardo la atención en el historial de la mascota
+    if (atencionActual !== null && minutoActual === consultorioLibre) {
+        let historialElegido = atencionActual.mascota
+
+        // simulo que guardé la consulta de Luna en el historial de Toby
+        if (atencionActual.mascota === "Luna") {
+            historialElegido = "Toby"
+        }
+
+        editor.agregar(historialElegido, atencionActual)
+
+        if (historialElegido !== atencionActual.mascota) {
+            console.log("Error: guardé la atención de", atencionActual.mascota, "en el historial de", historialElegido)
+            editor.deshacer()
+            editor.agregar(atencionActual.mascota, atencionActual)
+            console.log("Deshice el registro y guardé la atención en el historial de", atencionActual.mascota)
+        }
+
+        reporte.push(atencionActual)
+        atencionActual = null
+        atendidos++
+    }
+
     // si el consultorio está libre, llamo al siguiente
-    if (minutoActual >= consultorioLibre) {
+    if (minutoActual >= consultorioLibre && atendidos < turnos.length) {
         const turno = recepcion.llamarSiguiente()
 
         if (turno !== null) {
@@ -63,11 +90,16 @@ while (atendidos < turnos.length) {
                 cantidadGenerales++
             }
 
-            console.log(turno.mascota, "| Llegada:", mostrarHora(turno.horaLlegada),
-                "| Atención:", mostrarHora(minutoActual), "| Espera:", espera, "min")
-
             consultorioLibre = minutoActual + duracionAtencion
-            atendidos++
+            atencionActual = {
+                mascota: turno.mascota,
+                motivo: turno.motivo,
+                tipo: turno.tipo,
+                horaLlegada: mostrarHora(turno.horaLlegada),
+                horaInicio: mostrarHora(minutoActual),
+                horaFin: mostrarHora(consultorioLibre),
+                espera: espera
+            }
         }
     }
 
@@ -85,6 +117,13 @@ while (atendidos < turnos.length) {
     minutoActual = siguienteEvento
 }
 
+console.log("---------------- Reporte de la mañana ----------------")
+for (let i = 0; i < reporte.length; i++) {
+    const atencion = reporte[i]
+    console.log(i + 1, atencion.mascota, "| Llegada:", atencion.horaLlegada,
+        "| Inicio:", atencion.horaInicio, "| Fin:", atencion.horaFin, "| Espera:", atencion.espera, "min")
+}
+
 // divido el tiempo de espera de cada fila entre las mascotas atendidas
 if (cantidadUrgencias > 0) {
     const promedioUrgencias = esperaUrgencias / cantidadUrgencias
@@ -95,3 +134,18 @@ if (cantidadGenerales > 0) {
     const promedioGenerales = esperaGenerales / cantidadGenerales
     console.log("Promedio de espera de generales:", promedioGenerales.toFixed(2), "min")
 }
+
+console.log("---------------- Historiales clínicos ----------------")
+const historiales = editor.registro.historiales
+
+function mostrarAtencion(atencion) {
+    console.log(atencion.motivo, "|", atencion.tipo, "|", atencion.horaInicio, "-", atencion.horaFin)
+}
+
+for (const mascota in historiales) {
+    console.log("Historial de", mascota)
+    historiales[mascota].recorrer(mostrarAtencion)
+}
+
+// al terminar la mañana intento llamar una vez más
+recepcion.llamarSiguiente()

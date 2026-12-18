@@ -21,7 +21,11 @@ class Recepcion {
             return this.urgencias.desencolar()
         }
 
-        // si tampoco hay turnos generales, desencolar devuelve null
+        if (this.generales.estaVacia()) {
+            console.log("La sala está vacía. No hay mascotas esperando.")
+            return null
+        }
+
         return this.generales.desencolar()
     }
 }

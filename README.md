@@ -127,3 +127,19 @@ node Pruebas/editor.js
 ```
 
 En la [bitácora](bitacora.md) dejé la corrección paso a paso y la tabla de estructuras con sus complejidades.
+
+## ¿Cómo probar el catálogo de servicios? · MiniReto 9
+
+En `src/catalogo.js` organicé los servicios de Patitas en Consultas, Cirugías y Vacunas. Cada categoría puede tener servicios propios y otras categorías dentro.
+
+Desde la carpeta principal ejecuto las pruebas.
+
+```bash
+node Pruebas/catalogo.js
+```
+
+Con `contarServicios()` cuento los servicios de todas las categorías. Con `listarCatalogo()` muestro los nombres y precios con sangría. Con `profundidad()` cuento los niveles del camino más largo, incluyendo a Patitas como primer nivel.
+
+El catálogo original tiene 9 servicios y 3 niveles. En la última prueba agrego Oftalmología dentro de Especializada. El listado muestra la nueva consulta y el resultado cambia a 10 servicios y 4 niveles.
+
+En la [bitácora](bitacora.md) explico las tres funciones y muestro paso a paso cómo se cuentan los servicios de Cirugías.

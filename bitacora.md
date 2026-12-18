@@ -574,3 +574,74 @@ Uso n para representar la cantidad de elementos de la lista o del arreglo que es
 ### Punto 6. Documentación
 
 Actualicé el README a v0.2 con el comando de la simulación, la corrección del registro equivocado y las pruebas de las cuatro clases.
+
+## MiniReto 9 — El catálogo de servicios anidado
+
+### Punto 2. ¿Cómo voy a recorrer el catálogo?
+
+Cada categoría tiene sus propios servicios y puede tener otras categorías dentro. Por eso puedo usar la misma función para recorrer Patitas, Consultas o Especializada.
+
+En las tres funciones el caso base está en el arreglo de subcategorías. Si está vacío, el ciclo `for...of` termina sin hacer otra llamada. Una categoría puede tener servicios aunque no tenga subcategorías, como pasa con Vacunas.
+
+#### 1. contarServicios(categoria)
+
+- **Caso base.** Si la categoría no tiene subcategorías, devuelvo la cantidad de servicios que tiene directamente. En Vacunas cuento Rabia y Triple felina, así que devuelvo 2.
+- **Reducción.** Llamo a `contarServicios` para cada subcategoría. Por ejemplo, dentro de Consultas vuelvo a contar los servicios de Especializada.
+- **Combinación.** Sumo los servicios propios y los que devuelve cada llamada. Consultas tiene 2 propios y Especializada tiene 2. En total son 4.
+
+En Patitas espero contar 4 de Consultas, 3 de Cirugías y 2 de Vacunas. El resultado debe ser 9.
+
+#### 2. listarCatalogo(categoria, nivel)
+
+- **Caso base.** Si la categoría no tiene subcategorías, muestro su nombre, sus servicios y sus precios. Ahí termina esa llamada.
+- **Reducción.** Por cada subcategoría llamo otra vez a `listarCatalogo` con `nivel + 1`. Empiezo con Patitas en el nivel 0 de sangría y uso `"  ".repeat(nivel)` para poner dos espacios por nivel.
+- **Combinación.** Primero imprimo el nombre de la categoría y debajo sus servicios con una sangría más. Después imprimo cada subcategoría con todo lo que contiene. El resultado se va formando en la consola.
+
+Así va a quedar la parte de consultas
+
+```text
+Patitas
+  Consultas
+    Consulta general - $60000
+    Consulta a domicilio - $90000
+    Especializada
+      Dermatología - $110000
+      Cardiología - $130000
+```
+
+#### 3. profundidad(categoria)
+
+- **Caso base.** Si la categoría no tiene subcategorías, devuelvo 1 porque la categoría actual cuenta como un nivel.
+- **Reducción.** Llamo a `profundidad` para cada subcategoría y guardo el mayor resultado. Empiezo con el máximo en 0.
+- **Combinación.** Al mayor resultado le sumo 1 por la categoría actual. En Patitas, Consultas y Cirugías tienen 2 niveles cada una y Vacunas tiene 1. El mayor es 2, así que devuelvo 2 + 1 = 3.
+
+Para contar los niveles sigo el camino más largo de categorías, por ejemplo Patitas - Consultas - Especializada. Dermatología es un servicio, así que no agrega otro nivel. Patitas se imprime con cero espacios al inicio y cuenta como el primer nivel de profundidad.
+
+### Puntos 3 al 6. Pruebas del catálogo
+
+Ejecuté `node Pruebas/catalogo.js`. Primero conté 4 servicios en Consultas, 3 en Cirugías y 2 en Vacunas. Después agregué Oftalmología dentro de Especializada con un servicio de ejemplo de $120.000 y volví a llamar a las tres funciones.
+
+| Función | Catálogo original | Con Oftalmología |
+| --- | --- | --- |
+| `contarServicios()` | 9 servicios | 10 servicios |
+| `listarCatalogo()` | Especializada muestra Dermatología y Cardiología | Debajo de Especializada también aparece Oftalmología con su consulta y su precio |
+| `profundidad()` | 3 niveles | 4 niveles |
+
+La prueba agrega la subcategoría con `push()` en memoria. Cada vez que ejecuto el archivo empiezo con los 9 servicios originales.
+
+### Punto 7. Pila de llamadas de Cirugías
+
+Llamé a `contarServicios(cirugias)`. Cirugías tiene el arreglo de servicios vacío, pero tiene dos subcategorías. Por eso empiezo con 0 y sigo contando.
+
+En la tabla leo la pila de izquierda a derecha. La última categoría es la que se está ejecutando. Cada llamada tiene su propia variable `total`.
+
+| Paso | Pila de llamadas | ¿Qué pasa? |
+| --- | --- | --- |
+| 1 | Cirugías | Empiezo con 0 servicios propios. |
+| 2 | Cirugías → Esterilización | Dejo Cirugías en espera. Cuento Gata y Perra. |
+| 3 | Cirugías | Esterilización devuelve 2 y sale de la pila. Sumo 0 + 2 = 2. |
+| 4 | Cirugías → Limpieza dental | Cirugías conserva su total de 2. En Limpieza dental cuento el servicio Con anestesia. |
+| 5 | Cirugías | Limpieza dental devuelve 1 y sale de la pila. Sumo 2 + 1 = 3. |
+| 6 | Vacía | Cirugías devuelve 3 y termina la llamada inicial. |
+
+En Esterilización y Limpieza dental el arreglo de subcategorías está vacío. El ciclo termina y cada llamada devuelve su cantidad de servicios. El resultado de la traza coincide con los 3 servicios que obtuve en la prueba 2.

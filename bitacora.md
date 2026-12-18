@@ -703,3 +703,79 @@ Si aplicara el descuento en cada subcategoría y después en Cirugías, haría e
 | Cirugías | ($567.000 + $135.000) × 0,90 | $631.800 |
 
 Al llegar a Cirugías ya tendría los $702.000 con descuento. Si volviera a descontar el 10 %, cobraría $70.200 de menos. Por eso separé la suma del descuento. La cuenta correcta es $780.000 − $78.000 = **$702.000**.
+
+## MiniReto 11 — El historial de forma recursiva
+
+### Punto 1. ¿Cómo recorro la lista?
+
+Empiezo en `this.cabeza`. En cada llamada le paso a la función auxiliar el nodo siguiente. Si la lista está vacía, desde el principio recibo `null`.
+
+| Método | Caso base | Cómo avanzo y qué devuelvo |
+| --- | --- | --- |
+| `tamanioRecursivo()` | En `null` devuelvo 0. | Cuento el resto de la lista y le sumo 1 por el nodo actual. |
+| `costoTotalRecursivo()` | En `null` devuelvo 0. | Sumo el costo actual al total que devuelve la llamada siguiente. |
+| `buscarRecursivo(condicion)` | En `null` devuelvo `null`. | Si la atención cumple la condición, la devuelvo ahí mismo. Si no, devuelvo lo que encuentre desde el siguiente nodo. |
+| `imprimirAlReves()` | En `null` termino sin imprimir. | Primero visito el siguiente nodo y al regresar imprimo la atención actual. |
+
+### Punto 2. ¿Por qué puedo imprimir al revés?
+
+Probé con Lola. Cada llamada queda esperando en la pila de JavaScript hasta que termina la siguiente. Al regresar, cada llamada todavía tiene la referencia a su nodo y puede imprimirlo.
+
+| Paso | Llamadas pendientes, desde la primera hasta el tope | Qué se imprime |
+| --- | --- | --- |
+| 1 | 02/02 | Nada |
+| 2 | 02/02 → 15/03 | Nada |
+| 3 | 02/02 → 15/03 → 20/05 | Nada |
+| 4 | 02/02 → 15/03 → 20/05 → null | Termina el caso base |
+| 5 | 02/02 → 15/03 → 20/05 | Limpieza dental del 20/05 |
+| 6 | 02/02 → 15/03 | Control de peso del 15/03 |
+| 7 | 02/02 | Vacunación anual del 02/02 |
+
+El método usa la pila de llamadas del propio JavaScript. Los enlaces de la lista quedan iguales. Como registré las atenciones en orden de fecha, la última que agregué es la más reciente.
+
+### Punto 3. Comparación con los historiales
+
+Ejecuté `node Pruebas/historialRecursivo.js`. Para comparar conté y sumé con `recorrer()`, busqué con `buscar()` y recorrí de atrás hacia adelante el arreglo que devuelve `aArreglo()`. Ese arreglo solo se usa en la comparación iterativa.
+
+| Historial | Cantidad | Costo total | Primera vacunación anual | Fechas en orden inverso |
+| --- | ---: | ---: | --- | --- |
+| Lola | 3 | $275.000 | 02/02 | 20/05, 15/03, 02/02 |
+| Toby | 3 | $265.000 | 05/04 | 05/04, 12/01, 10/01 |
+| Mía | 2 | $280.000 | null | 25/02, 18/02 |
+| Lista vacía | 0 | $0 | null | Ninguna |
+
+Las dos versiones dieron los mismos resultados. En Lola la búsqueda terminó en el primer nodo, en Toby llegó al último y en Mía llegó a `null`. El control de Mía costó $0 y también contó como atención.
+
+### Punto 4. ¿Qué pasó con 100.000 atenciones?
+
+Generé 100.000 atenciones y ejecuté la prueba con Node.js v24.21.0. Obtuve este resultado.
+
+```text
+Cantidad guardada: 100000
+RangeError: Maximum call stack size exceeded
+Cantidad con ciclo: 100000
+```
+
+Al contar con recursión, cada llamada espera el resultado de la siguiente para sumarle 1. La pila se llenó antes de llegar a `null`. La memoria adicional crece con la cantidad de nodos, por eso es O(n). El límite exacto depende del entorno.
+
+Usé `try` para intentar el conteo y `catch` para mostrar el error de la pila y continuar con la prueba iterativa. Con el ciclo pude terminar porque avanzo de un nodo a otro sin dejar llamadas pendientes.
+
+### Punto 5. Tiempo y memoria
+
+Tomé n como la cantidad de atenciones. Comparé el peor caso y conté la memoria adicional, sin incluir la lista original.
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+| --- | --- | --- | --- | --- |
+| Contar recorriendo los nodos | O(n) | O(1) | O(n) | O(n) |
+| Sumar costos | O(n) | O(1) | O(n) | O(n) |
+| Buscar una atención | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | O(n) | O(n) por el arreglo | O(n) | O(n) por las llamadas |
+
+Si encuentro la atención en el primer nodo, las dos búsquedas tardan O(1). Para consultar el tamaño también tengo `obtenerTamanio()`, que lee el contador en O(1) de tiempo y memoria.
+
+### Punto 6. ¿Qué usaría en el motor?
+
+- **Cantidad.** Mantengo `obtenerTamanio()` porque ya actualizo el contador cuando agrego o elimino un nodo.
+- **Costo total.** Mantengo `recorrer()` con un acumulador porque solo necesito guardar la suma mientras avanzo.
+- **Búsqueda.** Mantengo `buscar()` porque se detiene en la primera coincidencia y puede recorrer historiales largos sin llenar la pila.
+- **Orden inverso.** Para historiales grandes prefiero `aArreglo()` con un ciclo desde el final. Usa memoria adicional, pero evita el límite de llamadas. Para practicar con los historiales cortos dejé `imprimirAlReves()` con recursión.

@@ -160,3 +160,22 @@ En `src/catalogo.js` agregué cuatro funciones para consultar el catálogo.
 - Con `serviciosEnRango()` filtro por precio e incluyo los dos límites. Entre $80.000 y $150.000 encuentro cinco servicios.
 
 En la [bitácora](bitacora.md) muestro cómo armé la ruta y por qué aplico el descuento una sola vez al final.
+
+## ¿Cómo comparar los historiales con recursión y con ciclos? · MiniReto 11
+
+Desde la carpeta principal ejecuto la prueba.
+
+```bash
+node Pruebas/historialRecursivo.js
+```
+
+En `src/historiales.js` guardé los datos de Lola, Toby y Mía para usar las mismas atenciones en el reporte y en las pruebas. En `src/ListaEnlazada.js` agregué cuatro métodos.
+
+- `tamanioRecursivo()` cuenta los nodos.
+- `costoTotalRecursivo()` suma los costos.
+- `buscarRecursivo(condicion)` devuelve la primera atención que cumple la condición.
+- `imprimirAlReves()` muestra las atenciones desde la última que registré hasta la primera.
+
+También probé una lista vacía y otra con 100.000 atenciones. En la última prueba apareció `RangeError: Maximum call stack size exceeded` al contar con recursión. La prueba muestra el error y sigue con el ciclo, que cuenta los 100.000 nodos.
+
+En la [bitácora](bitacora.md) dejé la traza de Lola, los resultados, la comparación de tiempo y memoria y la versión que elegí para cada operación.

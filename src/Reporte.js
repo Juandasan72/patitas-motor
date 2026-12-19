@@ -12,7 +12,7 @@ function totalCosto (atencion){
     precio = precio + (atencion.costo)
 }
 
-//LOLA 
+//LOLA
 console.log("---------- lola atenciones ---------")
 registro1.historiales["Lola"].recorrer(mostrarAtencion);
 console.log("---------- Numero De Atenciones  ---------")
@@ -54,24 +54,32 @@ function vacuna (atencion){
 const vacuna1 = registro1.historiales["Lola"].buscar(vacuna)
 console.log(" ");
 console.log("------- REGISTRO DE VACUNACION (LOLA) ------")
-console.log(vacuna1)
+if (vacuna1 === null) {
+    console.log('Sin registro')
+} else {
+    console.log(vacuna1)
+}
 
 //REPORTE VACUNACION TOBY
 const vacuna2 = registro1.historiales["Toby"].buscar(vacuna)
 
-if(vacuna === null){
-    console.log("Sin registro")
-}
+
 
 console.log(" ");
 console.log("------- REGISTRO DE VACUNACION (TOBY) ------")
-console.log(vacuna2)
+if (vacuna2 === null) {
+    console.log('Sin registro')
+} else {
+    console.log(vacuna2)
+}
 
 //REPORTE VACUNACION MIA
 const vacuna3 = registro1.historiales["Mia"].buscar(vacuna)
-if(vacuna === null){
-    console.log("Sin registro")
-}
+
 console.log(" ");
 console.log("------- REGISTRO DE VACUNACION (MIA) ------")
-console.log(vacuna3)
+if (vacuna3 === null) {
+    console.log('Sin registro')
+} else {
+    console.log(vacuna3)
+}

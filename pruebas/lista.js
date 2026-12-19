@@ -1,4 +1,4 @@
-const ListasEnlazadas = require ("../src/ListaEnlazada")
+const ListasEnlazadas = require ("../src/estructuras/ListaEnlazada")
 
 //prueba 1 agregar un nodo al inicio
 const lista = new ListasEnlazadas();

@@ -1,4 +1,4 @@
-const catalogo = require("../src/catalogo")
+const catalogo = require("../src/dominio/catalogo")
 
 // prueba 1 cuento todos los servicios de Patitas
 console.log("------------------- Prueba 1 -------------------------")

@@ -1,4 +1,4 @@
-const Nodo = require("../src/Nodo")
+const Nodo = require("../src/estructuras/Nodo")
 
 const atencion1 = {
     Fecha : "02/02",
@@ -24,8 +24,8 @@ const nodo2 = new Nodo (atencion2);
 const nodo3 = new Nodo (atencion3);
  
 //le doy la referencia al nodo
-nodo1.siguente = nodo2;   
-nodo2.siguente = nodo3;
+nodo1.siguiente = nodo2;
+nodo2.siguiente = nodo3;
 
 // declaro cabeza
 const cabeza = nodo1;
@@ -36,7 +36,7 @@ let actual = cabeza;
 
 while (actual !== null  ){
     console.log(actual.dato)
-    actual= actual.siguente;
+    actual= actual.siguiente;
 }
 
 // calcular costo todo el historial
@@ -44,7 +44,6 @@ let actual1 = cabeza;
 let total = 0;
 while (actual1 !== null){
     total = total + (actual1.dato.costo);
-    actual1 = actual1.siguente;
+    actual1 = actual1.siguiente;
 }
 console.log(total)
-   

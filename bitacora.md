@@ -1,4 +1,8 @@
+# Bitácora de Patitas
+
 **Diagrama de nodos y pérdida de enlace**
+
+```text
 
 cabeza
               |
@@ -20,7 +24,9 @@ cabeza
               v
              null
 
-**Que ocurre cuando asignamos null**
+```
+
+**¿Qué ocurre cuando asignamos null?**
 
 - Primero creamos tres nodos con las atenciones de Lola y los conectamos usando `siguiente`.
 - Declaramos `cabeza` para tener la referencia al primer nodo.
@@ -414,11 +420,11 @@ Reutilicé la clase `Nodo` para guardar cada turno. Uso `frente` para consultar 
 
 Salió Lola porque llegó primero. Al sacar el último turno, ambas referencias quedaron en `null`. También comprobé que desencolar una cola vacía devuelve `null` y que puedo volver a usar la cola después de vaciarla.
 
-En `Pruebas/cola.js` usé cinco objetos con mascota, tutor, hora de llegada y motivo. Verifiqué que consultar el frente conserva el tamaño y que el orden de atención fue Lola, Toby, Mía, Luna y Max. Para repetir las pruebas y la medición ejecuto `node Pruebas/cola.js` desde la raíz del proyecto.
+En `pruebas/cola.js` usé cinco objetos con mascota, tutor, hora de llegada y motivo. Verifiqué que consultar el frente conserva el tamaño y que el orden de atención fue Lola, Toby, Mía, Luna y Max. Para repetir las pruebas y la medición ejecuto `node pruebas/cola.js` desde la raíz del proyecto.
 
 ### Punto 5. Comparación con 100.000 turnos
 
-En la prueba 4 de `Pruebas/cola.js` agregué el mismo turno de Lola 100.000 veces en la cola y en el arreglo. Después saqué los turnos uno por uno hasta que ambos quedaron vacíos.
+En la prueba 4 de `pruebas/cola.js` agregué el mismo turno de Lola 100.000 veces en la cola y en el arreglo. Después saqué los turnos uno por uno hasta que ambos quedaron vacíos.
 
 Usé `console.time()` para iniciar el cronómetro y `console.timeEnd()` para detenerlo. Medí por separado cuánto tardé en agregar y en retirar los 100.000 turnos.
 
@@ -531,7 +537,7 @@ Usé A para vacunación, B para control de peso y C para limpieza dental. En las
 
 ### Punto 6. Resultado de las pruebas
 
-Ejecuté `node Pruebas/pila.js` y comprobé que B salió antes que A. Después ejecuté `node Pruebas/editor.js` y comparé el historial y las dos pilas con lo esperado en cada paso.
+Ejecuté `node pruebas/pila.js` y comprobé que B salió antes que A. Después ejecuté `node pruebas/editor.js` y comparé el historial y las dos pilas con lo esperado en cada paso.
 
 En el paso 6 todavía podía volver a eliminar A. Al agregar C en el paso 7, esa opción se borró. Por eso el último `rehacer()` devolvió `null` y Lola conservó sus tres atenciones en orden.
 
@@ -554,7 +560,7 @@ Pude corregirlo porque la consulta equivocada era la última acción de la pila.
 
 Con `node src/simulacion.js` comprobé que el orden y las esperas coinciden con la tabla del MiniReto 6. Cada una de las siete mascotas quedó con una atención. El promedio fue de 8,33 minutos para urgencias y 58,75 minutos para consultas generales.
 
-Después de atender a Nala a las 10:20, llamé otra vez. Las dos colas estaban vacías, así que `llamarSiguiente()` mostró el aviso y devolvió `null`. También probé la sala vacía antes de registrar la primera llegada en `Pruebas/recepcion.js`.
+Después de atender a Nala a las 10:20, llamé otra vez. Las dos colas estaban vacías, así que `llamarSiguiente()` mostró el aviso y devolvió `null`. También probé la sala vacía antes de registrar la primera llegada en `pruebas/recepcion.js`.
 
 ### Punto 5. Estructuras del motor
 
@@ -619,7 +625,7 @@ Para contar los niveles sigo el camino más largo de categorías, por ejemplo Pa
 
 ### Puntos 3 al 6. Pruebas del catálogo
 
-Ejecuté `node Pruebas/catalogo.js`. Primero conté 4 servicios en Consultas, 3 en Cirugías y 2 en Vacunas. Después agregué Oftalmología dentro de Especializada con un servicio de ejemplo de $120.000 y volví a llamar a las tres funciones.
+Ejecuté `node pruebas/catalogo.js`. Primero conté 4 servicios en Consultas, 3 en Cirugías y 2 en Vacunas. Después agregué Oftalmología dentro de Especializada con un servicio de ejemplo de $120.000 y volví a llamar a las tres funciones.
 
 | Función | Catálogo original | Con Oftalmología |
 | --- | --- | --- |
@@ -680,7 +686,7 @@ Por ejemplo, al buscar entre $80.000 y $150.000 en Cirugías, Esterilización de
 
 ### Punto 5. Pruebas manuales
 
-Ejecuté `node Pruebas/busquedas.js` con los nueve servicios originales.
+Ejecuté `node pruebas/busquedas.js` con los nueve servicios originales.
 
 | Prueba | Resultado |
 | --- | --- |
@@ -735,7 +741,7 @@ El método usa la pila de llamadas del propio JavaScript. Los enlaces de la list
 
 ### Punto 3. Comparación con los historiales
 
-Ejecuté `node Pruebas/historialRecursivo.js`. Para comparar conté y sumé con `recorrer()`, busqué con `buscar()` y recorrí de atrás hacia adelante el arreglo que devuelve `aArreglo()`. Ese arreglo solo se usa en la comparación iterativa.
+Ejecuté `node pruebas/historialRecursivo.js`. Para comparar conté y sumé con `recorrer()`, busqué con `buscar()` y recorrí de atrás hacia adelante el arreglo que devuelve `aArreglo()`. Ese arreglo solo se usa en la comparación iterativa.
 
 | Historial | Cantidad | Costo total | Primera vacunación anual | Fechas en orden inverso |
 | --- | ---: | ---: | --- | --- |
@@ -779,3 +785,28 @@ Si encuentro la atención en el primer nodo, las dos búsquedas tardan O(1). Par
 - **Costo total.** Mantengo `recorrer()` con un acumulador porque solo necesito guardar la suma mientras avanzo.
 - **Búsqueda.** Mantengo `buscar()` porque se detiene en la primera coincidencia y puede recorrer historiales largos sin llenar la pila.
 - **Orden inverso.** Para historiales grandes prefiero `aArreglo()` con un ciclo desde el final. Usa memoria adicional, pero evita el límite de llamadas. Para practicar con los historiales cortos dejé `imprimirAlReves()` con recursión.
+
+## MiniReto 12 — Patitas v1.0
+
+### ¿Qué construí durante la semana?
+
+| MiniReto | Qué hice | Qué elegí y por qué |
+| --- | --- | --- |
+| 1. La consulta cero | Conecté tres atenciones de Lola y sumé sus costos. | Usé nodos para pasar de una atención a la siguiente. |
+| 2. Lista enlazada | Agregué atenciones al inicio y al final. | Guardé la cabeza y la cola para llegar directamente a los extremos. |
+| 3. Corregir el historial | Busqué, inserté y eliminé atenciones. | Guardé el nodo anterior al eliminar para volver a conectar la lista. |
+| 4. Patitas v0.1 | Separé los historiales de Lola, Toby y Mía. | Usé el nombre como clave para encontrar la lista de cada mascota. |
+| 5. Sala de espera | Registré turnos por orden de llegada. | Con una cola puedo retirar el primero sin desplazar los demás. |
+| 6. Urgencias primero | Simulé un consultorio con atenciones de 20 minutos. | Separé urgencias y generales en dos colas para respetar el turno dentro de cada fila. |
+| 7. Deshacer y rehacer | Recuperé registros en su posición original. | Con dos pilas puedo mover la última acción de una a otra. |
+| 8. Patitas v0.2 | Conecté la recepción con el editor y los historiales. | Usé el editor para corregir la consulta de Luna sin perder la de Toby. |
+| 9. Catálogo | Conté y listé servicios y calculé la profundidad. | Cada categoría tiene la misma forma que sus subcategorías, así que usé recursión. |
+| 10. Rutas y paquetes | Busqué servicios, armé rutas y filtré precios. | Sumé cada rama antes de descontar el 10 % una sola vez. |
+| 11. Historial recursivo | Comparé ciclos y llamadas recursivas. | Elegí el contador y los ciclos para historiales grandes porque con 100.000 nodos se llenó la pila. |
+| 12. Patitas v1.0 | Reuní el catálogo, la mañana, las correcciones, los historiales y la búsqueda en una demostración. | Separé las estructuras del código de la clínica para compartir las mismas clases entre la demostración y las pruebas. |
+
+### ¿Cómo comprobé la corrección?
+
+En `node demo.js` guardé por error la consulta de Luna en Toby y deshice ese cambio. Luego guardé la consulta en Luna. Para comprobar que podía recuperarla, deshice también el registro correcto. El historial de Luna pasó a tener 0 atenciones. Al rehacerlo volvió a tener 1. Al terminar la mañana revisé que las siete atenciones correspondieran a las siete mascotas.
+
+Con `node pruebas/todo.js` probé casos normales y casos borde. Revisé, entre otros, qué ocurre al sacar un turno de una cola vacía, buscar un servicio inexistente y rehacer después de una acción nueva.

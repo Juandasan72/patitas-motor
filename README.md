@@ -1,4 +1,4 @@
-# Patitas-motor v0.2
+# Patitas-motor v1.0
 
 ## ¿Qué es el proyecto?
 
@@ -8,7 +8,38 @@ Permite registrar las atenciones de diferentes mascotas, consultar sus historial
 
 ## ¿Cómo ejecutar el proyecto?
 
-Para ejecutar la recepción completa de la versión v0.2, abro la terminal en la carpeta principal del proyecto y ejecuto `node src/simulacion.js` con Node.js instalado.
+Uso Node.js (probado con v24.21.0) y Git para clonar el repositorio. El motor funciona en la terminal y usa datos en memoria. No requiere instalar paquetes ni configurar una base de datos.
+
+```bash
+git clone https://github.com/Juandasan72/patitas-motor.git
+cd patitas-motor
+node demo.js
+node pruebas/todo.js
+```
+
+Si ya tengo el proyecto, ejecuto los dos comandos de Node desde la carpeta principal.
+
+### Demostración de Patitas v1.0 · MiniReto 12
+
+1. Recorro el catálogo con 9 servicios y 3 niveles.
+2. Simulo la mañana del sábado con un solo consultorio. Atiendo primero las urgencias que ya llegaron y muestro los tiempos de espera.
+3. Corrijo el registro de Luna en el historial de Toby. Después deshago la corrección y la recupero con `rehacer()`.
+4. Reviso las siete atenciones finales. Cada mascota conserva su consulta.
+5. Busco Gata, muestro su ruta y su precio de $280.000. El paquete completo de Cirugías cuesta $702.000 con el descuento.
+
+En `pruebas/todo.js` cada comprobación imprime `OK` o `FALLA`. Al final veo el número de pruebas y fallas. Si alguna falla, el programa termina con código 1. El mensaje de sala vacía corresponde a una prueba de la recepción.
+
+### Organización de los archivos
+
+| Ruta | Uso |
+| --- | --- |
+| `demo.js` | Ejecuta las cinco partes de la demostración. |
+| `src/estructuras/` | Nodo, lista enlazada, cola y pila. |
+| `src/dominio/` | Registro clínico, recepción, editor y catálogo. |
+| `src/manana.js` | Simula los eventos y arma el reporte del sábado. |
+| `src/simulacion.js` | Ejecuta solo la recepción y los historiales del sábado. |
+| `src/historiales.js` y `src/Reporte.js` | Datos y reporte de las ocho atenciones del primer día. |
+| `pruebas/` | Pruebas finales y ejercicios individuales. |
 
 ### Reporte de los historiales de Lola, Toby y Mía
 
@@ -29,7 +60,7 @@ Este comando muestra los historiales clínicos de Lola, Toby y Mía, con sus ate
 
 **Lista enlazada (`ListaEnlazada.js`):** organiza las atenciones mediante nodos conectados. Permite agregar, recorrer, buscar, insertar y eliminar registros.
 
-**Objeto (`RegistroClinico.js`):** utiliza `historiales = {}` para organizar las mascotas. Cada nombre funciona como clave y su valor es una lista enlazada con las atenciones correspondientes.
+**Objeto (`RegistroClinico.js`):** utiliza un objeto creado con `Object.create(null)` para organizar las mascotas. Cada nombre funciona como clave y su valor es una lista enlazada con las atenciones correspondientes.
 
 **Cola de turnos (`Cola.js`):** reutiliza los nodos para atender a las mascotas en orden de llegada. El primer turno que entra es el primero que sale (FIFO). Con `encolar()` agrego un turno al final y con `desencolar()` retiro el primero.
 
@@ -44,7 +75,7 @@ Con `verFrente()` consulto quién sigue sin retirar el turno. Uso `estaVacia()` 
 Desde la carpeta principal del proyecto ejecuto este comando.
 
 ```bash
-node Pruebas/cola.js
+node pruebas/cola.js
 ```
 
 En la terminal puedo revisar cuatro pruebas.
@@ -66,7 +97,7 @@ Desde la carpeta principal del proyecto ejecuto este comando.
 node src/simulacion.js
 ```
 
-En `simulacion.js` simulo una mañana con siete mascotas y un solo consultorio. Cada atención dura 20 minutos. Cuento los minutos desde las 8:00 a. m. y avanzo hasta la próxima llegada o hasta que se libera el consultorio, según lo que ocurra primero.
+En `manana.js` simulo una mañana con siete mascotas y un solo consultorio. Cada atención dura 20 minutos. Cuento los minutos desde las 8:00 a. m. y avanzo hasta la próxima llegada o hasta que se libera el consultorio, según lo que ocurra primero.
 
 En la terminal puedo ver a qué hora llegó cada mascota, cuándo empezó su atención y cuántos minutos esperó.
 
@@ -95,8 +126,8 @@ En `Editor.js` uso dos pilas para manejar los cambios en el registro clínico. C
 Desde la carpeta principal ejecuto las dos pruebas.
 
 ```bash
-node Pruebas/pila.js
-node Pruebas/editor.js
+node pruebas/pila.js
+node pruebas/editor.js
 ```
 
 En la primera compruebo el orden en que salen los datos de la pila. En la segunda reviso el historial de Lola y las dos pilas después de cada cambio. Cuando agrego C, se vacía la pila de rehacer. Al intentar rehacer otra vez, el historial sigue en A, B y C.
@@ -120,22 +151,22 @@ La última consulta termina a las 10:20. Si intento llamar a otra mascota, apare
 Desde la carpeta principal puedo ejecutar cada prueba por separado.
 
 ```bash
-node Pruebas/cola.js
-node Pruebas/recepcion.js
-node Pruebas/pila.js
-node Pruebas/editor.js
+node pruebas/cola.js
+node pruebas/recepcion.js
+node pruebas/pila.js
+node pruebas/editor.js
 ```
 
 En la [bitácora](bitacora.md) dejé la corrección paso a paso y la tabla de estructuras con sus complejidades.
 
 ## ¿Cómo probar el catálogo de servicios? · MiniReto 9
 
-En `src/catalogo.js` organicé los servicios de Patitas en Consultas, Cirugías y Vacunas. Cada categoría puede tener servicios propios y otras categorías dentro.
+En `src/dominio/catalogo.js` organicé los servicios de Patitas en Consultas, Cirugías y Vacunas. Cada categoría puede tener servicios propios y otras categorías dentro.
 
 Desde la carpeta principal ejecuto las pruebas.
 
 ```bash
-node Pruebas/catalogo.js
+node pruebas/catalogo.js
 ```
 
 Con `contarServicios()` cuento los servicios de todas las categorías. Con `listarCatalogo()` muestro los nombres y precios con sangría. Con `profundidad()` cuento los niveles del camino más largo, incluyendo a Patitas como primer nivel.
@@ -149,10 +180,10 @@ En la [bitácora](bitacora.md) explico las tres funciones y muestro paso a paso 
 Desde la carpeta principal ejecuto las pruebas con los nueve servicios originales.
 
 ```bash
-node Pruebas/busquedas.js
+node pruebas/busquedas.js
 ```
 
-En `src/catalogo.js` agregué cuatro funciones para consultar el catálogo.
+En `src/dominio/catalogo.js` agregué cuatro funciones para consultar el catálogo.
 
 - Con `buscarServicio()` busco por nombre y devuelvo el primer servicio que encuentro.
 - Con `rutaDeServicio()` obtengo el camino completo. Para Gata obtengo Patitas → Cirugías → Esterilización → Gata.
@@ -166,10 +197,10 @@ En la [bitácora](bitacora.md) muestro cómo armé la ruta y por qué aplico el 
 Desde la carpeta principal ejecuto la prueba.
 
 ```bash
-node Pruebas/historialRecursivo.js
+node pruebas/historialRecursivo.js
 ```
 
-En `src/historiales.js` guardé los datos de Lola, Toby y Mía para usar las mismas atenciones en el reporte y en las pruebas. En `src/ListaEnlazada.js` agregué cuatro métodos.
+En `src/historiales.js` guardé los datos de Lola, Toby y Mía para usar las mismas atenciones en el reporte y en las pruebas. En `src/estructuras/ListaEnlazada.js` agregué cuatro métodos.
 
 - `tamanioRecursivo()` cuenta los nodos.
 - `costoTotalRecursivo()` suma los costos.
@@ -179,3 +210,28 @@ En `src/historiales.js` guardé los datos de Lola, Toby y Mía para usar las mis
 También probé una lista vacía y otra con 100.000 atenciones. En la última prueba apareció `RangeError: Maximum call stack size exceeded` al contar con recursión. La prueba muestra el error y sigue con el ciclo, que cuenta los 100.000 nodos.
 
 En la [bitácora](bitacora.md) dejé la traza de Lola, los resultados, la comparación de tiempo y memoria y la versión que elegí para cada operación.
+
+## Complejidad de las operaciones
+
+Uso n para el número de elementos de la estructura. En el catálogo, n incluye categorías y servicios, h es la altura, k es la cantidad de coincidencias y s es el tamaño del texto impreso con sangría. Cuento la memoria adicional, incluido el resultado cuando se crea un arreglo.
+
+| Estructura | Operaciones | Tiempo | Memoria adicional |
+| --- | --- | --- | --- |
+| Nodo | Crear y enlazar | O(1) | O(1) |
+| Lista enlazada | Agregar al inicio o al final, consultar tamaño y comprobar si está vacía | O(1) | O(1) |
+| Lista enlazada | Recorrer, buscar, insertar después de una coincidencia y eliminar por condición | O(n) en el peor caso | O(1) |
+| Lista enlazada | Convertir a arreglo | O(n) | O(n) |
+| Lista recursiva | Contar, sumar, buscar e imprimir al revés | O(n) en el peor caso | O(n) por las llamadas |
+| Cola | Encolar, desencolar, ver el frente, consultar tamaño y comprobar si está vacía | O(1) | O(1) |
+| Pila | Apilar, desapilar, ver el tope, consultar tamaño y comprobar si está vacía | O(1) | O(1) |
+| Registro clínico | Consultar por nombre y agregar al final del historial | O(1) en promedio | O(1) por atención |
+| Recepción | Registrar una llegada y llamar al siguiente | O(1) | O(1) |
+| Editor | Agregar y guardar una acción | O(1) en promedio | O(1) por acción |
+| Editor | Eliminar, deshacer o rehacer buscando una posición | O(n) en el peor caso | O(1) por operación |
+| Catálogo | Contar, medir profundidad, buscar y calcular un paquete | O(n) en el peor caso | O(h) |
+| Catálogo | Listar con sangría | O(n + s) | O(h) llamadas y hasta O(h²) en sangrías pendientes |
+| Catálogo | Armar la ruta con inserciones al inicio | O(n + h²) | O(h) |
+| Catálogo | Filtrar por precio y copiar las coincidencias al volver de cada rama | O(n + k × h) | O(h + k) |
+| Simulación | Recorrer llegadas ya ordenadas y generar el reporte | O(n) para la mañana simulada | O(n) para turnos, acciones e historiales |
+
+En la [bitácora](bitacora.md) están las trazas y el resumen de los doce MiniRetos.

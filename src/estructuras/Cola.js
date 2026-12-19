@@ -8,7 +8,7 @@ class Cola {
     }
 
     encolar(dato) {
-        //creo un nuevo nodo con el dato que me ingresen como argumento 
+        //creo un nuevo nodo con el dato que me ingresen como argumento
         const nuevoNodo = new Nodo(dato)
 
         //comparo si this.frente es igual a null (vacio), si es asi ingreso el nodo como frente y como final
@@ -25,13 +25,13 @@ class Cola {
     }
 
     desencolar() {
-        //si this.frente es igual a null (vacio) entonces retorna null porque esta vacio 
+        //si this.frente es igual a null (vacio) entonces retorna null porque esta vacio
         if (this.frente === null) {
             return null
         }
         // guardamos el valor del dato que estamos eliminando (o sea el primero)
         const datoEliminado = this.frente.dato
-        
+
         //hacemos que el nodo que estaba despues de al frente sea la cabeza, ya tiene referencia al siguiente nodo, y reducimos el tamaño total de los nodos en 1
         this.frente = this.frente.siguiente
         this.cantidad--
@@ -62,8 +62,3 @@ class Cola {
 }
 
 module.exports = Cola
-
-
-  
-
-

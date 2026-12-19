@@ -1,4 +1,4 @@
-const ListaEnlazada = require("../src/ListaEnlazada")
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada")
 const registro = require("../src/historiales")
 
 function vacuna(atencion) {

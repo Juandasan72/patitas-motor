@@ -87,7 +87,7 @@ class ListaEnlazadas {
         return arreglo;
     }
 
-    //verificamos si la lista esta vacia 
+    //verificamos si la lista esta vacia
     estaVacia() {
         // verificamos si la cabeza es null
         // devuelve si es true o false
@@ -180,10 +180,10 @@ class ListaEnlazadas {
             //si la condicion se cumple en la posicion actual.dato seguira
             if (condicion(actual.dato)) {
 
-                //si se cumple condicion, crea un nuevo nodo 
+                //si se cumple condicion, crea un nuevo nodo
                 const nodo1 = new Nodo(dato);
 
-                //el nuevo nodo1 que inserte apunta al nodo despues del actual 
+                //el nuevo nodo1 que inserte apunta al nodo despues del actual
                 nodo1.siguiente = actual.siguiente
 
                 //el actual me va apuntar a el nodo1 que estoy insertando
@@ -232,7 +232,7 @@ class ListaEnlazadas {
                 //disminuir tamaño
                 this.tamanio--;
 
-                //devolver el dato eliminado 
+                //devolver el dato eliminado
                 return eliminado
 
             }
